@@ -73,7 +73,7 @@ class UmButton extends HTMLElement {
     return this.getAttribute("loading")
   }
 
-  static get observedAttributed() {
+  static get observedAttributes() {
     return ["type", "size"]
   }
 
@@ -116,3 +116,5 @@ class UmButton extends HTMLElement {
 }
 
 window.customElements.define("um-button", UmButton);
+
+export default UmButton;

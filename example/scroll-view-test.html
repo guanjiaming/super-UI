@@ -1,232 +1,107 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-cn">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <style>
-    </style>
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"
-            integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            list-style: none;
-        }
-
-        html, body {
-            height: 100%;
-            background: skyblue;
-        }
-
-        .category__goods {
-            height: 100%;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .search-land {
-            height: 48px;
-            position: relative;
-            text-align: center;
-            background: deepskyblue;
-            flex-shrink: 0;
-        }
-
-
-        /*  ----   */
-        .category-body {
-            flex: 1;
-            overflow: hidden;
-        }
-
-        .category-body .aside {
-            width: 96px;
-            float: left;
-            overflow-y: auto;
-            overflow-x: hidden;
-            height: 100%;
-            background: salmon;
-        }
-
-        .root-list {
-            overflow-y: scroll;
-        }
-
-        .category-body .content {
-            padding-left: 96px;
-            height: 100%;
-            width: 100%;
-            font-size: 12px;
-            box-sizing: border-box;
-            color: #252525;
-            background-color: #f3f5f7;
-        }
-
-        .category-body .content .scroll-view {
-            height: 100%;
-            overflow-y: scroll !important;
-            user-select: none;
-        }
-
-        .scroll-inner {
-            position: relative;
-        }
-
-        .pulling-refresh {
-            position: absolute;
-            left: 0;
-            width: 100%;
-            height: 3em;
-            overflow: hidden;
-            color: red;
-            font-size: 14px;
-            line-height: 3em;
-            text-align: center;
-            -webkit-transform: translateY(-100%);
-            transform: translateY(-100%);
-        }
-
-        .pulling-load {
-            text-align: center;
-            line-height: 60px;
-        }
-
-        .back-top {
-            position: fixed;
-            right: 40px;
-            bottom: 40px;
-        }
-
-        li {
-            line-height: 45px;
-            font-size: 18px;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <title>ScrollView Test</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no,shrink-to-fit=no,viewport-fit=cover">
+  <style>
+    * {
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+    }
+    html,
+    body {
+      height: 100%;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    .header {
+      flex: none;
+      height: 44px;
+      line-height: 44px;
+      text-align: center;
+      font-size: 16px;
+      color: rgba(0, 0, 0, .85);
+      border-bottom: 1px solid #ebedf0;
+      background: #fff;
+    }
+    um-scroll-view {
+      flex: 1;
+      min-height: 0;
+      display: block;
+    }
+    .goods-list {
+      list-style: none;
+    }
+    .goods-item {
+      height: 56px;
+      line-height: 56px;
+      padding: 0 16px;
+      font-size: 14px;
+      color: rgba(0, 0, 0, .85);
+      border-bottom: 1px solid #ebedf0;
+      background: #fff;
+    }
+  </style>
 </head>
 <body>
+  <div class="header">下拉刷新 / 上拉加载</div>
 
-<section class="category__goods">
-    <header class="search-land">
-        <div class="search-container">搜索</div>
-    </header>
+  <um-scroll-view id="scrollView" use-refresh refresh-color="#ff4400" refresh-fontsize="14" refresh-threshold="60" use-load>
+    <ul class="goods-list" id="list"></ul>
+  </um-scroll-view>
 
-    <main class="category-body">
-        <aside class="aside">
-            <ul class="root-list">
-                <li class="category-item">分类1</li>
-                <li class="category-item">分类2</li>
-                <li class="category-item">分类3</li>
-                <li class="category-item">分类4</li>
-                <li class="category-item">分类5</li>
-                <li class="category-item">分类6</li>
-                <li class="category-item">分类7</li>
-                <li class="category-item">分类8</li>
-                <li class="category-item">分类9</li>
-                <li class="category-item">分类10</li>
-                <li class="category-item">分类11</li>
-                <li class="category-item">分类12</li>
-                <li class="category-item">分类13</li>
-                <li class="category-item">分类14</li>
-                <li class="category-item">分类15</li>
-                <li class="category-item">分类16</li>
-                <li class="category-item">分类17</li>
-                <li class="category-item">分类18</li>
-                <li class="category-item">分类19</li>
-                <li class="category-item">分类20</li>
-            </ul>
-        </aside>
-        <div class="content">
-            <div id="scrollView" class="scroll-view">
-                <div id="scrollInner" class="scroll-inner">
-                    <!-- <div class="pulling-up">下拉刷新</div> -->
-                    <ul class="goods-list">
-                        <li>商品 1</li>
-                        <li>商品 2</li>
-                        <li>商品 3</li>
-                        <li>商品 4</li>
-                        <li>商品 5</li>
-                        <li>商品 6</li>
-                        <li>商品 7</li>
-                        <li>商品 8</li>
-                        <li>商品 9</li>
-                        <li>商品 10</li>
-                        <li>商品 11</li>
-                        <li>商品 12</li>
-                        <li>商品 13</li>
-                        <li>商品 14</li>
-                        <li>商品 15</li>
-                        <li>商品 16</li>
-                        <li>商品 17</li>
-                        <li>商品 18</li>
-                        <li>商品 19</li>
-                        <li>商品 20</li>
-                        <li>商品 21</li>
-                        <li>商品 22</li>
-                        <li>商品 23</li>
-                        <li>商品 24</li>
-                        <li>商品 25</li>
-                        <li>商品 26</li>
-                        <li>商品 27</li>
-                        <li>商品 28</li>
-                        <li>商品 29</li>
-                        <li>商品 30</li>
-                        <li>商品 31</li>
-                        <li>商品 32</li>
-                        <li>商品 33</li>
-                        <li>商品 34</li>
-                        <li>商品 35</li>
-                        <li>商品 36</li>
-                        <li>商品 37</li>
-                        <li>商品 38</li>
-                        <li>商品 39</li>
-                        <li>商品 40</li>
-                    </ul>
+  <script type="module">
+    // 导入组件库入口，注册所有自定义元素
+    import '../packages/index.js';
 
-                    <div class="back-top" onclick="backTop()">返回顶部</div>
-                </div>
-            </div>
-        </div>
-    </main>
-</section>
+    const scrollView = document.querySelector('#scrollView');
+    const list = document.querySelector('#list');
 
-<script src="../packages/ScrollView/ScrollView.js"></script>
-<script>
+    let total = 0;   // 已生成的数据条数
+    let page = 1;    // 当前"页码"，共 3 页数据
+    const pageSize = 10;
 
-    let scroller = new UmScrollView('#scrollView');
-
-    let goodsIndex = 41;
-    scroller.on('scroll-end', function (e) {
-        console.log('触底加载');
-
-        setTimeout(function () {
-            let div = document.createElement('div')
-            for (let i = goodsIndex; i < goodsIndex + 20; i++) {
-                const li = document.createElement('li');
-                li.innerHTML = '商品 ' + i;
-                document.querySelector('.goods-list').appendChild(li)
-            }
-            goodsIndex += 20
-            scroller.finishPullingLoad();
-        }, 500);
-
-    });
-
-    scroller.on('refresh', function () {
-        console.log("下拉刷新");
-        setTimeout(function () {
-            scroller.finishPullingRefresh();
-        }, 800);
-    });
-
-    function backTop() {
-        scroller.scrollTo(0, 0, 350);
+    function appendItems(count, prepend = false) {
+      const frag = document.createDocumentFragment();
+      for (let i = 0; i < count; i++) {
+        total++;
+        const li = document.createElement('li');
+        li.className = 'goods-item';
+        li.textContent = `商品第 ${total} 个`;
+        frag.appendChild(li);
+      }
+      prepend ? list.prepend(frag) : list.appendChild(frag);
     }
 
-</script>
+    // 初始加载第一页
+    appendItems(20);
 
+    // 下拉刷新：模拟请求后回插数据并通知组件刷新完成
+    scrollView.addEventListener('refresh', () => {
+      setTimeout(() => {
+        appendItems(3, true);
+        scrollView.finishPullingRefresh();
+      }, 800);
+    });
+
+    // 触底加载：模拟分页请求
+    scrollView.addEventListener('scroll-end', () => {
+      setTimeout(() => {
+        if (page >= 3) {
+          // 没有更多数据了
+          scrollView.finishPullingLoad(true);
+          return;
+        }
+        page++;
+        appendItems(pageSize);
+        scrollView.finishPullingLoad();
+      }, 800);
+    });
+  </script>
 </body>
 </html>
