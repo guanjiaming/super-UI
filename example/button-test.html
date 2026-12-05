@@ -3,7 +3,6 @@
 <head>
   <meta charset="UTF-8">
   <title>Button Test</title>
-<!--    <script src="../packages/index.js"></script>-->
   <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no,shrink-to-fit=no,viewport-fit=cover">
   <style>
     * {
@@ -11,72 +10,157 @@
       margin: 0;
       box-sizing: border-box;
     }
-    .scroll-view {
-        height: 600px;
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: #f7f8fa;
+      padding: 12px;
+    }
+    .group {
+      background: #fff;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .group-title {
+      font-size: 13px;
+      color: rgba(0, 0, 0, .45);
+      margin-bottom: 12px;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .ghost-panel {
+      background: #001529;
+      border-radius: 6px;
+      padding: 16px;
+    }
+    .ghost-panel .group-title {
+      color: rgba(255, 255, 255, .45);
+    }
+    svg.icon {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
     }
   </style>
 </head>
 <body>
+  <div class="group">
+    <div class="group-title">按钮类型</div>
+    <div class="btn-row">
+      <um-button>Default</um-button>
+      <um-button type="primary">Primary</um-button>
+      <um-button type="dashed">Dashed</um-button>
+      <um-button type="text">Text</um-button>
+      <um-button type="link">Link</um-button>
+    </div>
+  </div>
 
-<um-button> Default </um-button>
-<um-button type="primary" id="primaryBtn"> Primary </um-button>
-<div class="scroll-view">
-  <um-scroll-view use-refresh refresh-color="#ff4400" refresh-fontsize="14" refresh-threshold="下拉刷新" use-load>
-    <ul class="goods-list">
-      <li class="goods-item"><a href="#">商品第1个</a></li>
-      <li class="goods-item"><a href="#">商品第2个</a></li>
-      <li class="goods-item"><a href="#">商品第3个</a></li>
-      <li class="goods-item"><a href="#">商品第4个</a></li>
-      <li class="goods-item"><a href="#">商品第5个</a></li>
-      <li class="goods-item"><a href="#">商品第6个</a></li>
-      <li class="goods-item"><a href="#">商品第7个</a></li>
-      <li class="goods-item"><a href="#">商品第8个</a></li>
-      <li class="goods-item"><a href="#">商品第9个</a></li>
-      <li class="goods-item"><a href="#">商品第10个</a></li>
-      <li class="goods-item"><a href="#">商品第11个</a></li>
-      <li class="goods-item"><a href="#">商品第12个</a></li>
-      <li class="goods-item"><a href="#">商品第13个</a></li>
-      <li class="goods-item"><a href="#">商品第14个</a></li>
-      <li class="goods-item"><a href="#">商品第15个</a></li>
-      <li class="goods-item"><a href="#">商品第16个</a></li>
-      <li class="goods-item"><a href="#">商品第17个</a></li>
-      <li class="goods-item"><a href="#">商品第18个</a></li>
-      <li class="goods-item"><a href="#">商品第19个</a></li>
-      <li class="goods-item"><a href="#">商品第20个</a></li>
-      <li class="goods-item"><a href="#">商品第21个</a></li>
-      <li class="goods-item"><a href="#">商品第22个</a></li>
-      <li class="goods-item"><a href="#">商品第23个</a></li>
-      <li class="goods-item"><a href="#">商品第24个</a></li>
-      <li class="goods-item"><a href="#">商品第25个</a></li>
-      <li class="goods-item"><a href="#">商品第26个</a></li>
-      <li class="goods-item"><a href="#">商品第27个</a></li>
-      <li class="goods-item"><a href="#">商品第28个</a></li>
-      <li class="goods-item"><a href="#">商品第29个</a></li>
-      <li class="goods-item"><a href="#">商品第30个</a></li>
-      <li class="goods-item"><a href="#">商品第31个</a></li>
-      <li class="goods-item"><a href="#">商品第32个</a></li>
-      <li class="goods-item"><a href="#">商品第33个</a></li>
-      <li class="goods-item"><a href="#">商品第34个</a></li>
-      <li class="goods-item"><a href="#">商品第35个</a></li>
-      <li class="goods-item"><a href="#">商品第36个</a></li>
-      <li class="goods-item"><a href="#">商品第37个</a></li>
-      <li class="goods-item"><a href="#">商品第38个</a></li>
-      <li class="goods-item"><a href="#">商品第39个</a></li>
-      <li class="goods-item"><a href="#">商品第40个</a></li>
-    </ul>
-  </um-scroll-view>
-</div>
+  <div class="group">
+    <div class="group-title">危险按钮</div>
+    <div class="btn-row">
+      <um-button danger>Danger</um-button>
+      <um-button type="primary" danger>Danger</um-button>
+      <um-button type="dashed" danger>Danger</um-button>
+      <um-button type="text" danger>Danger</um-button>
+      <um-button type="link" danger>Danger</um-button>
+    </div>
+  </div>
 
+  <div class="group">
+    <div class="group-title">幽灵按钮</div>
+    <div class="ghost-panel">
+      <div class="btn-row">
+        <um-button ghost>Default</um-button>
+        <um-button type="primary" ghost>Primary</um-button>
+        <um-button type="dashed" ghost>Dashed</um-button>
+        <um-button danger ghost>Danger</um-button>
+      </div>
+    </div>
+  </div>
 
-<script type="module" src="../packages/Button/Button.js"></script>
-<script type="module" src="../packages/ScrollView/UmScrollView.js"></script>
+  <div class="group">
+    <div class="group-title">按钮尺寸</div>
+    <div class="btn-row">
+      <um-button type="primary" size="large">Large</um-button>
+      <um-button type="primary">Middle</um-button>
+      <um-button type="primary" size="small">Small</um-button>
+    </div>
+  </div>
 
-<script>
+  <div class="group">
+    <div class="group-title">按钮形状</div>
+    <div class="btn-row">
+      <um-button type="primary" shape="round">Round</um-button>
+      <um-button shape="round">Round</um-button>
+      <um-button type="primary" danger shape="round">Round</um-button>
+    </div>
+  </div>
 
-  let primaryBtn = document.querySelector("#primaryBtn");
-  primaryBtn.addEventListener('click', function (e){
-    console.log(e.detail);
-  })
-</script>
+  <div class="group">
+    <div class="group-title">图标按钮</div>
+    <div class="btn-row">
+      <um-button type="primary"><svg class="icon" slot="icon" viewBox="0 0 1024 1024"><path d="M909.6 854.5L649.9 594.8C690.2 542.7 712 479 712 412c0-80.2-31.3-155.4-87.9-212.1-56.6-56.7-132-87.9-212.1-87.9s-155.5 31.3-212.1 87.9C143.2 256.5 112 331.8 112 412c0 80.1 31.3 155.5 87.9 212.1C256.5 680.8 331.8 712 412 712c67 0 130.6-21.8 182.7-62l259.7 259.6a8.2 8.2 0 0 0 11.6 0l43.6-43.5a8.2 8.2 0 0 0 0-11.6zM570.4 570.4C528 612.7 471.8 636 412 636s-116-23.3-158.4-65.6C211.3 528 188 471.8 188 412s23.3-116.1 65.6-158.4C296 211.3 352.2 188 412 188s116.1 23.2 158.4 65.6S636 352.2 636 412s-23.3 116.1-65.6 158.4z"/></svg>搜索</um-button>
+      <um-button><svg class="icon" slot="icon" viewBox="0 0 1024 1024"><path d="M482 152h60q8 0 8 8v704q0 8-8 8h-60q-8 0-8-8V160q0-8 8-8z"/><path d="M176 474h672q8 0 8 8v60q0 8-8 8H176q-8 0-8-8v-60q0-8 8-8z"/></svg>新增</um-button>
+      <um-button type="primary" shape="circle" aria-label="搜索"><svg class="icon" slot="icon" viewBox="0 0 1024 1024"><path d="M909.6 854.5L649.9 594.8C690.2 542.7 712 479 712 412c0-80.2-31.3-155.4-87.9-212.1-56.6-56.7-132-87.9-212.1-87.9s-155.5 31.3-212.1 87.9C143.2 256.5 112 331.8 112 412c0 80.1 31.3 155.5 87.9 212.1C256.5 680.8 331.8 712 412 712c67 0 130.6-21.8 182.7-62l259.7 259.6a8.2 8.2 0 0 0 11.6 0l43.6-43.5a8.2 8.2 0 0 0 0-11.6zM570.4 570.4C528 612.7 471.8 636 412 636s-116-23.3-158.4-65.6C211.3 528 188 471.8 188 412s23.3-116.1 65.6-158.4C296 211.3 352.2 188 412 188s116.1 23.2 158.4 65.6S636 352.2 636 412s-23.3 116.1-65.6 158.4z"/></svg></um-button>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="group-title">加载中（点击模拟请求）</div>
+    <div class="btn-row">
+      <um-button type="primary" id="loadingBtn">点击加载</um-button>
+      <um-button loading>Loading</um-button>
+      <um-button type="primary" loading>Loading</um-button>
+      <um-button type="primary" danger loading>Loading</um-button>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="group-title">禁用状态</div>
+    <div class="btn-row">
+      <um-button disabled>Default</um-button>
+      <um-button type="primary" disabled>Primary</um-button>
+      <um-button type="dashed" disabled>Dashed</um-button>
+      <um-button type="text" disabled>Text</um-button>
+      <um-button type="link" disabled>Link</um-button>
+      <um-button type="primary" danger disabled>Danger</um-button>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="group-title">通栏按钮</div>
+    <div class="btn-row" style="display: block;">
+      <um-button type="primary" block>Block</um-button>
+      <div style="height: 8px;"></div>
+      <um-button block>Block</um-button>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="group-title">点击事件</div>
+    <div class="btn-row">
+      <um-button type="primary" id="clickBtn">点击看控制台</um-button>
+    </div>
+  </div>
+
+  <script type="module">
+    import '../packages/index.js';
+
+    // 自定义事件 onClick
+    document.querySelector('#clickBtn').addEventListener('onClick', (e) => {
+      console.log('onClick', e.detail);
+    });
+
+    // 加载态切换
+    const loadingBtn = document.querySelector('#loadingBtn');
+    loadingBtn.addEventListener('onClick', () => {
+      loadingBtn.setAttribute('loading', '');
+      setTimeout(() => loadingBtn.removeAttribute('loading'), 1500);
+    });
+  </script>
 </body>
 </html>

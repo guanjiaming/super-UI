@@ -67,14 +67,32 @@ super-ui-github/
 
 ### Button `<um-button>`
 
+参考 Ant Design Button 设计，支持类型、尺寸、形状、图标、加载与点击涟漪效果。
+
 | 属性 | 说明 | 默认值 |
 | --- | --- | --- |
-| `type` | 按钮类型，如 `primary` | - |
-| `size` | 按钮尺寸类名后缀，如 `large` | - |
-| `disabled` | 禁用 | - |
-| `loading` | 加载中 | - |
+| `type` | 类型：`default` / `primary` / `dashed` / `text` / `link` | `default` |
+| `danger` | 危险按钮（布尔属性），可与各种类型组合 | - |
+| `ghost` | 幽灵按钮，背景透明（布尔属性） | - |
+| `size` | 尺寸：`large` / `middle` / `small` | `middle` |
+| `shape` | 形状：`default` / `round` / `circle` | `default` |
+| `block` | 通栏按钮，宽度撑满父容器（布尔属性） | - |
+| `disabled` | 禁用（布尔属性） | - |
+| `loading` | 加载中，显示转圈并禁止交互（布尔属性） | - |
+| `html-type` | 内部 button 的 type：`button` / `submit` / `reset` | `button` |
 
-事件：点击内部按钮时在宿主元素上派发 `onClick`，`detail` 为附加数据。
+图标通过具名插槽传入：
+
+```html
+<um-button type="primary">
+  <svg slot="icon" viewBox="0 0 1024 1024">...</svg>
+  搜索
+</um-button>
+```
+
+事件：点击时在宿主元素上派发 `onClick`，`detail` 为原始鼠标事件。
+
+主题色可通过 CSS 变量覆盖：`--um-color-primary`、`--um-color-primary-hover`、`--um-color-primary-active`、`--um-color-danger`、`--um-color-danger-hover`、`--um-color-danger-active`。
 
 ### ScrollView `<um-scroll-view>`
 
